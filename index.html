@@ -1,19 +1,123 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
-    <title>Color Changer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập HTML DOM - Tùy Biến Giao Diện</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            color: #222222;
+            transition: background-color 0.3s, color 0.3s; /* Hiệu ứng mượt mà */
+        }
+
+        body.dark-theme {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+        }
+        body.dark-theme .toolbar {
+            border-bottom-color: #333;
+        }
+
+        .btn-group button {
+            padding: 8px 12px;
+            margin-left: 5px;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        body.dark-theme .btn-group button {
+            background: #222;
+            color: white;
+            border-color: #444;
+        }
+
+        #theme-toggle {
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 20px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        .article-content {
+            font-size: 18px; 
+        }
+        h1 { font-family: sans-serif; }
+    </style>
 </head>
 <body>
 
-    <h1 id="title">
-        HTML DOM Project
-    </h1>
+    <div class="toolbar">
+        <button id="theme-toggle">🌙 Chế độ tối</button>
+        
+        <div class="btn-group">
+            <span>Kích thước chữ: </span>
+            <button id="size-small">A-</button>
+            <button id="size-medium">A</button>
+            <button id="size-large">A+</button>
+        </div>
+    </div>
 
-    <button onclick="changeColor()">
-        Change Color
-    </button>
+    <div class="article-content" id="news-article">
+        <h1> HTML DOM là gì</h1>
+        <p>HTML DOM không phải là một ngôn ngữ lập trình, nó là một mô hình giúp JavaScript có thể "nhìn thấy" và tương tác với các phần tử HTML. Khi bạn hiểu cách hoạt động của cây DOM, bạn có thể biến một trang web tĩnh chết lặng trở nên sống động và phản hồi mọi hành vi của người dùng.</p>
+        <p>Việc thay đổi giao diện (Theme) hay kích thước chữ ngay trên trình duyệt là một trong những ứng dụng kinh điển nhất của DOM trong thực tế mà bất kỳ lập trình viên Front-End nào cũng phải biết.</p>
+    </div>
 
-    <script src="script.js"></script>
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const article = document.getElementById('news-article');
+        
+        const btnSmall = document.getElementById('size-small');
+        const btnMedium = document.getElementById('size-medium');
+        const btnLarge = document.getElementById('size-large');
 
+       
+        themeToggleBtn.addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+
+            if (document.body.classList.contains('dark-theme')) {
+                themeToggleBtn.textContent = "☀️ Chế độ sáng";
+                themeToggleBtn.style.backgroundColor = "#ffc107";
+                themeToggleBtn.style.color = "#000";
+            } else {
+                themeToggleBtn.textContent = "🌙 Chế độ tối";
+                themeToggleBtn.style.backgroundColor = "#007bff";
+                themeToggleBtn.style.color = "#fff";
+            }
+        });
+
+       
+        
+        btnSmall.addEventListener('click', function() {
+            article.style.fontSize = "14px";
+        });
+
+        btnMedium.addEventListener('click', function() {
+            article.style.fontSize = "18px";
+        });
+
+        btnLarge.addEventListener('click', function() {
+            article.style.fontSize = "24px";
+        });
+    </script>
 </body>
 </html>
